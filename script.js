@@ -164,15 +164,6 @@
       onSubmit: function () {
         track("track", "Lead");
         track("trackCustom", "TypeformSubmit");
-        // Redirect immediately to booking page with ad parameters preserved
-        // Must fire before Typeform's own redirect (if configured in dashboard)
-        var redirectUrl = "https://dsu-booking.vercel.app/";
-        var pairs = [];
-        Object.keys(hidden).forEach(function (k) {
-          if (hidden[k]) pairs.push(encodeURIComponent(k) + "=" + encodeURIComponent(hidden[k]));
-        });
-        if (pairs.length) redirectUrl += "?" + pairs.join("&");
-        window.location.replace(redirectUrl);
       }
     });
   }
