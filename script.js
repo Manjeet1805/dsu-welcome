@@ -90,7 +90,7 @@
   }
 
   // ---------- Ad parameters (UTM, Meta IDs) -> Typeform hidden fields ----------
-  var KEYS = ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","campaign_id","adset_id","ad_id","fbclid"];
+  var KEYS = ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","campaign_name","adset_name","ad_name","fbclid"];
   function readParams() {
     var out = {};
     [location.search, location.hash.replace(/^#/, "")].forEach(function (str) {
