@@ -1,14 +1,5 @@
 (function () {
   var cfg = window.SITE_CONFIG || {};
-
-  // ---------- Creator-Erkennung aus URL-Pfad ----------
-  var creatorSlug = location.pathname.replace(/^\//, "").replace(/\/$/, "").toLowerCase();
-  var creators = cfg.CREATORS || {};
-  if (creators[creatorSlug]) {
-    cfg.TYPEFORM_ID = creators[creatorSlug].TYPEFORM_ID || cfg.TYPEFORM_ID;
-    if (creators[creatorSlug].VIDEO_URL) cfg.VIDEO_URL = creators[creatorSlug].VIDEO_URL;
-    if (creators[creatorSlug].PIXEL_ID) cfg.PIXEL_ID = creators[creatorSlug].PIXEL_ID;
-  }
   var $ = function (id) { return document.getElementById(id); };
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -99,7 +90,7 @@
   }
 
   // ---------- Ad parameters (UTM, Meta IDs) -> Typeform hidden fields ----------
-  var KEYS = ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","campaign_id","adset_id","ad_id","campaign_name","adset_name","ad_name","fbclid"];
+  var KEYS = ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","campaign_name","adset_name","ad_name","fbclid"];
   function readParams() {
     var out = {};
     [location.search, location.hash.replace(/^#/, "")].forEach(function (str) {
