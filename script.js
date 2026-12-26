@@ -25,7 +25,26 @@
       });
     }
     walk(h1);
-  })();
+  
+
+  // ---------- Bottom CTA ----------
+  var bottomBtn = $("bottomFormBtn");
+  if (bottomBtn) bottomBtn.addEventListener("click", function (e) { e.preventDefault(); track("trackCustom", "ClickToForm"); goToForm(); });
+
+  // ---------- Result Videos ----------
+  document.querySelectorAll(".result-play").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var wrap = btn.closest(".result-video-wrap");
+      var vid = wrap.querySelector("video");
+      if (!vid.src || vid.src === location.href) return;
+      vid.muted = false;
+      vid.controls = true;
+      var p = vid.play();
+      if (p && p.catch) p.catch(function () { vid.muted = true; vid.play(); });
+      wrap.classList.add("playing");
+    });
+  });
+})();
 
   // ---------- Reveal on scroll ----------
   var els = document.querySelectorAll(".reveal");
@@ -154,4 +173,23 @@
   }
 
   $("stickyCta").addEventListener("click", goToForm);
+
+
+  // ---------- Bottom CTA ----------
+  var bottomBtn = $("bottomFormBtn");
+  if (bottomBtn) bottomBtn.addEventListener("click", function (e) { e.preventDefault(); track("trackCustom", "ClickToForm"); goToForm(); });
+
+  // ---------- Result Videos ----------
+  document.querySelectorAll(".result-play").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var wrap = btn.closest(".result-video-wrap");
+      var vid = wrap.querySelector("video");
+      if (!vid.src || vid.src === location.href) return;
+      vid.muted = false;
+      vid.controls = true;
+      var p = vid.play();
+      if (p && p.catch) p.catch(function () { vid.muted = true; vid.play(); });
+      wrap.classList.add("playing");
+    });
+  });
 })();
