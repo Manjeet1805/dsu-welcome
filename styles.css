@@ -117,12 +117,12 @@ h1 em .w>span{animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards,shine 4.5s li
 .apply{max-width:840px;margin:110px auto 0;text-align:center;scroll-margin-top:24px}
 .apply h2{font-weight:500;font-size:clamp(30px,4.6vw,46px);letter-spacing:-.025em;line-height:1.1}
 .sub{color:var(--muted);margin:16px 0 34px}
-.form-card{border-radius:var(--radius);background:#0b0b0b;padding:6px}
-.typeform-host{position:relative;width:100%;height:clamp(640px,84vh,880px);border-radius:16px;overflow:hidden;background:#0b0b0b}
-.typeform-host>div,.typeform-host iframe{position:absolute!important;inset:0;width:100%!important;height:100%!important;border:0!important;display:block}
-.form-loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)}
-.form-fallback{margin-top:16px;font-size:15px;color:var(--muted)}
-.form-fallback a{color:#fff;text-underline-offset:3px}
+.cta-wrapper{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:10px}
+.btn-apply{display:inline-flex;align-items:center;gap:10px;padding:20px 48px;font-size:clamp(17px,2.4vw,20px);font-weight:600;letter-spacing:.01em;border-radius:60px;background:#fff;color:#050505;text-decoration:none;transition:transform .22s,box-shadow .22s;cursor:pointer;border:none}
+.btn-apply:hover{transform:translateY(-2px);box-shadow:0 0 32px rgba(255,255,255,.25)}
+.btn-apply svg{transition:transform .22s}
+.btn-apply:hover svg{transform:translateX(4px)}
+.cta-hint{color:var(--muted);font-size:14px;margin:0}
 
 /* ---------- Footer ---------- */
 .site-footer{max-width:840px;margin:110px auto 0;padding:28px 20px 100px;border-top:1px solid var(--line);text-align:center;color:rgba(255,255,255,.5);font-size:13px;line-height:1.6}
@@ -138,7 +138,6 @@ h1 em .w>span{animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards,shine 4.5s li
   .hero{padding-top:20px}
   .play-circle{width:74px;height:74px}
   .btn{width:100%;font-size:17px;padding:17px 18px}
-  .typeform-host{height:clamp(620px,86svh,860px)}
   .apply{margin-top:80px}
   .steps{margin-top:64px}
 }

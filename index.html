@@ -48,10 +48,9 @@
           <div class="video-error" id="videoError" hidden>The video could not be loaded. Please reload the page.</div>
         </div>
       </div>
-      <p class="hint">About 2 minutes. Sound on.</p>
-      <a href="#apply" class="btn btn-primary btn-magnetic" id="toForm">
-        <span>I watched it. Take me to the form</span>
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v14M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p class="hint">Watched the video?</p>
+      <a href="#" class="btn btn-primary btn-magnetic" id="toForm">
+        <span>Start Your Application</span>
       </a>
     </section>
 
@@ -61,21 +60,7 @@
       <div class="card reveal" style="--d:.24s"><span class="big">03</span><h3>We get back to you</h3><p>Our team reviews your application and contacts you with the next steps.</p></div>
     </section>
 
-    <section class="apply" id="apply">
-      <div class="step-label center reveal"><span class="num">02</span> Apply for your free strategy call</div>
-      <h2 class="reveal" style="--d:.08s">Tell us a bit about <em>yourself</em></h2>
-      <p class="sub reveal" style="--d:.16s">100% free and non-binding. Answer the questions below and we'll take it from there.</p>
-      <div class="frame reveal" style="--d:.2s">
-        <div class="form-card">
-          <div id="typeform" class="typeform-host" aria-live="polite">
-            <p class="form-loading">Loading the form …</p>
-          </div>
-        </div>
-      </div>
-      <p class="form-fallback" id="formFallback" hidden>
-        The form doesn't show up? <a id="formLink" href="#" target="_blank" rel="noopener">Open it in a new tab</a>.
-      </p>
-    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -83,13 +68,12 @@
     <p class="copy">&copy; <span id="year">2026</span> SWISS MEDIA FZCO, Dubai. All rights reserved.</p>
   </footer>
 
-  <a href="#apply" class="sticky-cta" id="stickyCta" aria-label="Go to the application form">
+  <a href="#" class="sticky-cta" id="stickyCta" aria-label="Start your application">
     Apply for your free call
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v14M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
 
   <script src="config.js"></script>
   <script src="script.js"></script>
-  <script src="https://embed.typeform.com/next/embed.js" async onload="window.__tfReady && window.__tfReady()"></script>
 </body>
 </html>

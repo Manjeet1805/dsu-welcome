@@ -66,13 +66,13 @@
   }
 
   // ---------- Scroll progress + sticky CTA ----------
-  var bar = $("progress"), sticky = $("stickyCta"), vs = $("videoSection"), ap = $("apply");
+  var bar = $("progress"), sticky = $("stickyCta"), vs = $("videoSection");
   var ticking = false;
   function onScroll() {
     var h = document.documentElement.scrollHeight - window.innerHeight;
     bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ")";
-    var v = vs.getBoundingClientRect(), a = ap.getBoundingClientRect();
-    sticky.classList.toggle("show", v.bottom < 60 && a.top > window.innerHeight - 240);
+    var v = vs.getBoundingClientRect();
+    sticky.classList.toggle("show", v.bottom < 60);
     ticking = false;
   }
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -140,38 +140,18 @@
     });
   });
   video.addEventListener("ended", function () { vs.classList.add("done"); });
-  $("toForm").addEventListener("click", function () { track("trackCustom", "ClickToForm"); });
+  $("toForm").addEventListener("click", function (e) { e.preventDefault(); track("trackCustom", "ClickToForm"); goToForm(); });
 
-  // ---------- Typeform embed ----------
+  // ---------- Typeform CTA (full-page redirect) ----------
   var formUrl = "https://" + (cfg.TYPEFORM_DOMAIN || "form.typeform.com") + "/to/" + cfg.TYPEFORM_ID;
   var qs = Object.keys(hidden).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(hidden[k]); }).join("&");
-  $("formLink").href = formUrl + (qs ? "?" + qs : "");
+  var fullUrl = formUrl + (qs ? "?" + qs : "");
 
-  var mounted = false;
-  function mount() {
-    if (mounted || !window.tf || !window.tf.createWidget) return;
-    mounted = true;
-    var host = $("typeform");
-    host.innerHTML = "";
-    window.tf.createWidget(cfg.TYPEFORM_ID, {
-      container: host,
-      hidden: hidden,
-      inlineOnMobile: true,
-      lazy: true,
-      opacity: 100,
-      onReady: function () { track("trackCustom", "FormLoaded"); },
-      onStarted: function () { track("trackCustom", "FormStarted"); },
-      onSubmit: function () {
-        track("track", "Lead");
-        track("trackCustom", "TypeformSubmit");
-      }
-    });
+  function goToForm(e) {
+    if (e) e.preventDefault();
+    track("trackCustom", "FormStarted");
+    window.open(fullUrl, "_blank", "noopener");
   }
-  window.__tfReady = mount;
-  if (window.tf) mount();
-  // Fallback: if the embed script is blocked (adblocker), show a direct link
-  setTimeout(function () {
-    if (!mounted) { mount(); }
-    if (!mounted) $("formFallback").hidden = false;
-  }, 6000);
+
+  $("stickyCta").addEventListener("click", goToForm);
 })();
