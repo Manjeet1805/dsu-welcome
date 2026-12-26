@@ -44,6 +44,31 @@
       wrap.classList.add("playing");
     });
   });
+
+  // ---------- Who Am I Video ----------
+  var whoVideo = document.getElementById("whoVideo");
+  // Reset video state on page load to always show poster
+  if (whoVideo) {
+    whoVideo.controls = false;
+    whoVideo.currentTime = 0;
+    whoVideo.load();
+  }
+  var whoPlayBtn = document.getElementById("whoPlayBtn");
+  var whoPlayBtn2 = document.getElementById("whoPlayBtn2");
+  var whoPlayer = document.getElementById("whoPlayer");
+
+  function playWhoVideo() {
+    if (!whoVideo) return;
+    whoVideo.muted = false;
+    whoVideo.controls = true;
+    var p = whoVideo.play();
+    if (p && p.catch) p.catch(function () { whoVideo.muted = true; whoVideo.play(); });
+    if (whoPlayer) whoPlayer.classList.add("playing");
+  }
+
+  if (whoPlayBtn) whoPlayBtn.addEventListener("click", playWhoVideo);
+  if (whoPlayBtn2) whoPlayBtn2.addEventListener("click", playWhoVideo);
+
 })();
 
   // ---------- Reveal on scroll ----------
@@ -192,4 +217,29 @@
       wrap.classList.add("playing");
     });
   });
+
+  // ---------- Who Am I Video ----------
+  var whoVideo = document.getElementById("whoVideo");
+  // Reset video state on page load to always show poster
+  if (whoVideo) {
+    whoVideo.controls = false;
+    whoVideo.currentTime = 0;
+    whoVideo.load();
+  }
+  var whoPlayBtn = document.getElementById("whoPlayBtn");
+  var whoPlayBtn2 = document.getElementById("whoPlayBtn2");
+  var whoPlayer = document.getElementById("whoPlayer");
+
+  function playWhoVideo() {
+    if (!whoVideo) return;
+    whoVideo.muted = false;
+    whoVideo.controls = true;
+    var p = whoVideo.play();
+    if (p && p.catch) p.catch(function () { whoVideo.muted = true; whoVideo.play(); });
+    if (whoPlayer) whoPlayer.classList.add("playing");
+  }
+
+  if (whoPlayBtn) whoPlayBtn.addEventListener("click", playWhoVideo);
+  if (whoPlayBtn2) whoPlayBtn2.addEventListener("click", playWhoVideo);
+
 })();

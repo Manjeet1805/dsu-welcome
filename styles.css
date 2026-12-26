@@ -113,16 +113,7 @@ h1 em .w>span{animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards,shine 4.5s li
 .card h3{font-size:20px;font-weight:500;margin-bottom:6px}
 .card p{font-size:15px;color:var(--muted);line-height:1.5}
 
-/* ---------- Apply ---------- */
-.apply{max-width:840px;margin:110px auto 0;text-align:center;scroll-margin-top:24px}
-.apply h2{font-weight:500;font-size:clamp(30px,4.6vw,46px);letter-spacing:-.025em;line-height:1.1}
-.sub{color:var(--muted);margin:16px 0 34px}
-.cta-wrapper{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:10px}
-.btn-apply{display:inline-flex;align-items:center;gap:10px;padding:20px 48px;font-size:clamp(17px,2.4vw,20px);font-weight:600;letter-spacing:.01em;border-radius:60px;background:#fff;color:#050505;text-decoration:none;transition:transform .22s,box-shadow .22s;cursor:pointer;border:none}
-.btn-apply:hover{transform:translateY(-2px);box-shadow:0 0 32px rgba(255,255,255,.25)}
-.btn-apply svg{transition:transform .22s}
-.btn-apply:hover svg{transform:translateX(4px)}
-.cta-hint{color:var(--muted);font-size:14px;margin:0}
+
 
 
 /* ---------- Section Headers ---------- */
@@ -184,8 +175,31 @@ h1 em .w>span{animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards,shine 4.5s li
   .qualifier{margin-top:80px}
   .faq{margin-top:80px}
   .bottom-cta{margin-top:80px}
+  .who{margin-top:80px}
   .qualifier-col{padding:24px 20px}
 }
+/* ---------- Who Am I ---------- */
+.who{max-width:920px;margin:110px auto 0}
+.who-inner{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:760px){.who-inner{grid-template-columns:1fr;gap:28px;text-align:center}.who-text{order:-1}.who-image{order:1}}
+.who-image{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.who-image img{width:100%;height:auto;display:block}
+.who-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);transition:background .3s;text-decoration:none}
+.who-play:hover{background:rgba(0,0,0,.5)}
+.who-play-circle{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.25);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;color:#fff;transition:transform .2s,background .2s;box-shadow:0 0 20px rgba(255,255,255,.25),0 0 40px rgba(255,255,255,.1)}
+.who-play-circle svg{margin-left:4px}
+.who-play:hover .who-play-circle{transform:scale(1.1);background:rgba(255,255,255,.35)}
+.who-player{position:relative;width:100%;border-radius:var(--radius);overflow:hidden}
+.who-player video{width:100%;display:block;border-radius:var(--radius)}
+.who-player.playing .who-play{display:none}
+
+.who-text .step-label{justify-content:flex-start}
+@media(max-width:760px){.who-text .step-label{justify-content:center}}
+.who-text h2{font-weight:500;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;line-height:1.1;margin-bottom:18px}
+.who-text p{color:var(--muted);font-size:16px;line-height:1.65;margin-bottom:14px}
+.btn-secondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);box-shadow:none}
+.btn-secondary:hover{border-color:#fff;background:rgba(255,255,255,.06);box-shadow:0 0 0 4px rgba(255,255,255,.08)}
+
 /* ---------- Footer ---------- */
 .site-footer{max-width:840px;margin:110px auto 0;padding:28px 20px 100px;border-top:1px solid var(--line);text-align:center;color:rgba(255,255,255,.5);font-size:13px;line-height:1.6}
 .site-footer .copy{margin-top:10px}
@@ -200,7 +214,6 @@ h1 em .w>span{animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards,shine 4.5s li
   .hero{padding-top:20px}
   .play-circle{width:74px;height:74px}
   .btn{width:100%;font-size:17px;padding:17px 18px}
-  .apply{margin-top:80px}
   .steps{margin-top:64px}
 }
 @media(prefers-reduced-motion:reduce){
