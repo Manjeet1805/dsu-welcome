@@ -191,9 +191,9 @@ h1 em .w>span{animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards,shine 4.5s li
 .site-footer .copy{margin-top:10px}
 
 /* ---------- Sticky CTA (mobile) ---------- */
-.sticky-cta{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:40;display:none;align-items:center;gap:10px;background:#fff;color:#000;text-decoration:none;font-weight:500;font-size:16px;padding:14px 24px;border-radius:999px;box-shadow:0 12px 40px rgba(255,255,255,.25),0 0 0 1px rgba(0,0,0,.1);transition:transform .45s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
-.sticky-cta.show{transform:translate(-50%,0)}
-@media(max-width:760px){.sticky-cta{display:inline-flex}}
+.sticky-cta{display:none!important;align-items:center;gap:10px;background:#fff;color:#000;text-decoration:none;font-weight:500;font-size:16px;padding:14px 24px;border-radius:999px;box-shadow:0 12px 40px rgba(255,255,255,.25),0 0 0 1px rgba(0,0,0,.1);transition:transform .45s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+
+
 
 @media(max-width:600px){
   body{font-size:17px}
